@@ -26,6 +26,12 @@ This was a team engineering project built on starter firmware. These records des
 | April 3-5 | Plastic-chassis transfer, mechanical rework and wiring diagnosis. |
 | Later in Spring 2026 | ESP32 and three-sensor extension for EE-454; see the separate repository. |
 
+## October 15, 2026: completed test clarification
+
+Yiheng Ji subsequently confirmed a deliberate controller-disconnection fault-injection test: operator control was lost after the connection was broken, and all drive-motor PWM outputs returned to zero with the control timeout configured to 300 ms, ending powered motion. This updates earlier general statements that fault-injection validation was incomplete. The test date, firmware revision and raw timing trace were not supplied in this clarification; it should not be assigned to the April 2 entry or used to claim that the original March incident was reproduced.
+
+The separate [ESP32 test notes](https://github.com/YihengJi/EE454-ESP32-Robot-Final-Project/blob/main/testing-and-limitations.md) explain the distinction between a deliberate disconnection and stale input while still connected. Three VL53L0X sensors and Boost with joystick-priority manual takeover are documented in the ESP32 source.
+
 ## Results and limitations
 
 The robot was assembled and driven, and the modified Pico W firmware compiled. Follow-up wire-disconnection tests using the original firmware stopped motion instead of reproducing the continued-turning event. The original cause remained unresolved and those tests did not fully exercise the new timeout mechanism.
@@ -37,6 +43,7 @@ Early entries call the event a controller "disconnect." This was an initial inte
 - [Build log](build_log.md): dated work, observations, hypotheses and photographs.
 - [Code update notes](code_update_notes.md): Pico W report-timing and timeout modifications.
 - [Project status and next steps](project_plan.md): completed work and unresolved questions.
+- [Center mechanical design](center_design.md): ongoing layout, interference investigation and structural-connection work.
 - [ESP32 code and limitations](https://github.com/YihengJi/EE454-ESP32-Robot-Final-Project): subsequent course implementation.
 
 ### Temporary test platform
@@ -49,8 +56,8 @@ Early entries call the event a controller "disconnect." This was an initial inte
 
 ## Scope
 
-This is a development-notes repository, not a complete Pico W firmware distribution. Original starter source, build configuration and dependencies are not included, so these notes alone cannot reproduce a firmware build. No fault-injection harness, quantitative reliability study or speed-adaptive braking implementation is included.
+This is a development-notes repository, not a complete Pico W firmware distribution. Original starter source, build configuration and dependencies are not included, so these notes alone cannot reproduce a firmware build. The deliberate disconnection test is described above; no automated fault-injection harness, quantitative reliability dataset or speed-adaptive braking implementation is included.
 
 The later vision/AI quarterback senior design is separate. As of September 2026, my vision/AI component is in planning and implementation has not begun. No results from that project are claimed here.
 
-Overview updated September 2026; original dated entries are retained.
+Overview updated October 15, 2026; original dated observations are retained with the subsequent test clarification above.
